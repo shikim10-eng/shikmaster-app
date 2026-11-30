@@ -634,7 +634,13 @@
                       <i data-lucide="compass" class="w-3.5 h-3.5"></i>
                       <span>מדידת זווית מפרק (3 נק׳)</span>
                     </button>
-                    <button type="button" id="clearAnglesBtn" class="px-2.5 py-1 text-xs font-bold bg-white border border-cream-300 text-slate-600 hover:text-burgundy-700">נקה</button>
+                    <button type="button" id="toggleDrawToolBtn" class="px-3 py-1 text-xs font-bold bg-white border border-coral-500 text-coral-600 hover:bg-coral-50 inline-flex items-center gap-1">
+                      <i data-lucide="pen-tool" class="w-3.5 h-3.5"></i>
+                      <span>ציור חופשי על הווידאו</span>
+                    </button>
+                    <button type="button" id="cycleZoomBtn" class="px-2.5 py-1 text-xs font-bold bg-white border border-cream-300 text-burgundy-700 hover:bg-cream-100">זום: 1x</button>
+                    <button type="button" id="flipVideoBtn" class="px-2.5 py-1 text-xs font-bold bg-white border border-cream-300 text-burgundy-700 hover:bg-cream-100">היפוך צד ↔️</button>
+                    <button type="button" id="clearAnglesBtn" class="px-2.5 py-1 text-xs font-bold bg-white border border-cream-300 text-slate-600 hover:text-burgundy-700">נקה הכל</button>
                     <button type="button" id="snapshotFrameBtn" class="px-2.5 py-1 text-xs font-bold bg-coral-500 text-white hover:bg-coral-600 inline-flex items-center gap-1">
                       <i data-lucide="camera" class="w-3.5 h-3.5"></i>
                       <span>שמור תמונת פריים</span>
@@ -821,15 +827,19 @@
           <!-- Module A: Live Ocean Perturbation Mode ("ים חי") -->
           <div class="lg:col-span-4 shik-card border-t-4 border-t-ocean-600 p-5 flex flex-col justify-between space-y-4">
             <div class="space-y-2">
-              <span class="inline-block text-[11px] font-extrabold px-2.5 py-0.5 bg-ocean-600 text-white">אימון תגובה · מצב ״ים חי״</span>
+              <div class="flex items-center justify-between gap-2">
+                <span class="inline-block text-[11px] font-extrabold px-2.5 py-0.5 bg-ocean-600 text-white">אימון תגובה · מצב ״ים חי״</span>
+                <button type="button" id="reactiveVoiceToggle" class="px-2.5 py-0.5 text-[11px] font-bold bg-ocean-50 border border-ocean-600 text-ocean-800">🔊 קול מופעל</button>
+              </div>
               <h3 class="font-display font-bold text-burgundy-700 text-2xl sm:text-3xl">טיימר הפרעות אקראי</h3>
               <p class="text-xs text-slate-600 leading-relaxed">
-                בים שום דבר לא צפוי. עלו על באלנס-בורד או סרף-סקייט, והמערכת תזרוק פקודות מפתיעות בזמן אמת כדי לאמן תגובה מהירה בלי לחשוב.
+                בים שום דבר לא צפוי. עלו על באלנס-בורד או סרף-סקייט — המערכת תקריא בקול פקודות מפתיעות כל 6 שניות כדי לאמן תגובה מהירה בלי להוריד מבט.
               </p>
             </div>
-            <div id="reactiveCueBox" class="bg-slate-950 text-white p-5 text-center border border-cream-300 min-h-[112px] flex flex-col items-center justify-center">
+            <div id="reactiveCueBox" class="bg-slate-950 text-white p-5 text-center border border-cream-300 min-h-[124px] flex flex-col items-center justify-center">
               <div id="reactiveCueText" class="text-lg font-extrabold text-coral-200">מוכנה להגיב לים?</div>
-              <div id="reactiveCueSub" class="text-xs text-slate-300 mt-1">לחצי התחל לפקודות כל 6 שניות</div>
+              <div id="reactiveCueSub" class="text-xs text-slate-300 mt-1">לחצי התחל — תשמעי פקודה קולית + צליל כל 6 שניות</div>
+              <div id="reactiveCountdownPill" class="hidden mt-2 text-[11px] font-mono bg-ocean-600/30 border border-ocean-500 text-ocean-200 px-2.5 py-0.5"></div>
             </div>
             <div class="flex gap-2">
               <button type="button" id="startReactiveBtn" class="flex-1 btn-shik-teal py-2.5 text-xs sm:text-sm font-bold">התחל אימון תגובה</button>
@@ -840,7 +850,10 @@
           <!-- Module B: Eyes-on-Wave Non-Vision Lab ("עיניים על הגל") -->
           <div class="lg:col-span-4 shik-card border-t-4 border-t-burgundy-700 p-5 flex flex-col justify-between space-y-4">
             <div class="space-y-2">
-              <span class="inline-block text-[11px] font-extrabold px-2.5 py-0.5 bg-burgundy-700 text-white">פרופריוצפציה · עיניים על הגל</span>
+              <div class="flex items-center justify-between gap-2">
+                <span class="inline-block text-[11px] font-extrabold px-2.5 py-0.5 bg-burgundy-700 text-white">פרופריוצפציה · עיניים על הגל</span>
+                <button type="button" id="nonVisVoiceToggle" class="px-2.5 py-0.5 text-[11px] font-bold bg-cream-100 border border-cream-300 text-burgundy-700">🔊 הנחיה קולית</button>
+              </div>
               <h3 class="font-display font-bold text-burgundy-700 text-2xl sm:text-3xl">אימון שליטה ללא מבט ברגליים</h3>
               <p class="text-xs text-slate-600 leading-relaxed">
                 בגלישה העיניים נשארות על הגל, לא על הגלשן. סבב מודרך של 4 שלבים בעיניים עצומות או במבט נעול לנקודה גבוהה מולך.
@@ -856,31 +869,62 @@
               </div>
             </div>
             <div class="flex gap-2">
-              <button type="button" id="startNonVisBtn" class="flex-1 btn-shik-primary py-2.5 text-xs sm:text-sm font-bold">התחל סבב מודרך</button>
+              <button type="button" id="startNonVisBtn" class="flex-1 btn-shik-primary py-2.5 text-xs sm:text-sm font-bold">התחל סבב</button>
+              <button type="button" id="stopNonVisBtn" class="px-3 py-2.5 bg-white border border-cream-300 text-xs font-bold text-slate-700 hover:bg-cream-100">עצור</button>
               <button type="button" id="nextNonVisBtn" class="px-3 py-2.5 bg-white border border-cream-300 text-xs font-bold text-burgundy-700 hover:bg-cream-100">הבא ←</button>
             </div>
           </div>
 
-          <!-- Module C: Water Calm, Breathing & Emotional Resilience ("מדד החוסן, נשימה ושחרור") -->
-          <div class="lg:col-span-4 shik-card border-t-4 border-t-coral-500 p-5 flex flex-col justify-between space-y-4">
-            <div class="space-y-2">
-              <span class="inline-block text-[11px] font-extrabold px-2.5 py-0.5 bg-coral-500 text-white">חוסן מנטלי · נשימה ושחרור במים</span>
-              <h3 class="font-display font-bold text-burgundy-700 text-2xl sm:text-3xl">נשימה רגועה ומדד שחרור</h3>
+          <!-- Module C: Water Calm, Breathing Protocols & Personal Resilience Index -->
+          <div class="lg:col-span-4 shik-card border-t-4 border-t-coral-500 p-5 flex flex-col justify-between space-y-3.5">
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="inline-block text-[11px] font-extrabold px-2.5 py-0.5 bg-coral-500 text-white">חוסן מנטלי · נשימה והתמודדות</span>
+                <button type="button" id="breathVoiceToggle" class="px-2.5 py-0.5 text-[11px] font-bold bg-ocean-50 border border-ocean-600 text-ocean-800">🔊 קול בעצימת עיניים</button>
+              </div>
+              <h3 class="font-display font-bold text-burgundy-700 text-2xl sm:text-3xl">נשימות ומדד חוסן אישי</h3>
               <p class="text-xs text-slate-600 leading-relaxed">
-                <strong>למה זה חשוב:</strong> כשנשטפים בגל, הלחץ עולה רק כשהנשימה קצרה ומהירה. נשיפה איטית (6 שנ׳) מורידה דופק, משחררת מתח וכבדות, ומלמדת להרפות שליטה במים.
+                בחרי מצב נשימה, עצמי עיניים, ותני להנחיה הקולית העדינה ולצליל הרגוע להוביל אותך.
               </p>
             </div>
-            <div class="bg-white border border-cream-300 p-3.5 space-y-2.5">
-              <div class="flex items-center justify-between gap-2">
-                <span id="breathPhaseLabel" class="text-xs font-extrabold text-ocean-800">קצב מרגיע: 4 שנ׳ שאיפה ← 6 שנ׳ נשיפה</span>
-                <button type="button" id="toggleBreathPacerBtn" class="px-2.5 py-1 text-xs font-bold bg-ocean-600 text-white">הפעל נשימה</button>
+
+            <div class="bg-white border border-cream-300 p-3 space-y-2.5">
+              <div>
+                <label for="breathModeSelect" class="block text-[11px] font-extrabold text-burgundy-700 mb-1">בחירת מצב נשימה והתמודדות:</label>
+                <select id="breathModeSelect" class="w-full bg-cream-50 border border-cream-300 px-2.5 py-1.5 text-base sm:text-xs font-bold text-slate-800 focus:outline-none focus:border-burgundy-700">
+                  <option value="calm_4_6">הרגעה אחרי נפילה / כניסה לים (4 שאיפה · 6 נשיפה)</option>
+                  <option value="box_4_4">נשימת קופסה למיקוד וייצוב דופק (4·4·4·4)</option>
+                  <option value="sigh_double">אנחה פיזיולוגית לשחרור לחץ מיידי (שאיפה כפולה · נשיפה 7)</option>
+                  <option value="wipeout_4_2_8">שקט מתחת למים / הארכת נשיפה (4·2·8)</option>
+                </select>
               </div>
-              <div class="grid grid-cols-3 gap-1.5 pt-1 text-[11px] font-bold text-center">
-                <button type="button" data-resilience="calm_wipeout" class="resilience-btn p-2 border border-cream-300 bg-cream-50 hover:bg-ocean-50">שקט אחרי נפילה</button>
-                <button type="button" data-resilience="release_heavy" class="resilience-btn p-2 border border-cream-300 bg-cream-50 hover:bg-ocean-50">שחרור כבדות/מתח</button>
-                <button type="button" data-resilience="wave_trust" class="resilience-btn p-2 border border-cream-300 bg-cream-50 hover:bg-ocean-50">ביטחון בגל</button>
+              <div class="flex items-center justify-between gap-2 bg-ocean-50 border border-ocean-600/30 p-2.5">
+                <span id="breathPhaseLabel" class="text-xs font-extrabold text-ocean-800">מוכנה? עצמי עיניים ולחצי הפעל</span>
+                <button type="button" id="toggleBreathPacerBtn" class="px-3 py-1.5 text-xs font-bold bg-ocean-600 text-white shrink-0">הפעל נשימה</button>
               </div>
-              <div id="resilienceScoreLine" class="text-xs font-bold text-burgundy-700 text-center">סמני תחושות אחרי האימון למעקב חוסן אישי</div>
+            </div>
+
+            <!-- Personal Resilience Index -->
+            <div class="bg-cream-50 border border-cream-300 p-3 space-y-2">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-extrabold text-burgundy-700">מדד החוסן האישי שלך</span>
+                <span id="resiliencePctBadge" class="font-mono font-extrabold text-ocean-800">0% · שלב בסיס</span>
+              </div>
+              <div class="w-full h-2 bg-cream-200 overflow-hidden">
+                <div id="resilienceProgressBar" class="h-full bg-ocean-600 transition-all duration-300" style="width: 0%;"></div>
+              </div>
+              <div class="grid grid-cols-3 gap-1.5 text-[11px] font-bold text-center">
+                <button type="button" data-resilience="calm_wipeout" class="resilience-btn p-1.5 border border-cream-300 bg-white hover:bg-ocean-50">שקט אחרי נפילה</button>
+                <button type="button" data-resilience="release_heavy" class="resilience-btn p-1.5 border border-cream-300 bg-white hover:bg-ocean-50">שחרור כבדות/מתח</button>
+                <button type="button" data-resilience="wave_trust" class="resilience-btn p-1.5 border border-cream-300 bg-white hover:bg-ocean-50">ביטחון בגל</button>
+              </div>
+              <div class="flex items-center justify-between gap-2 pt-0.5">
+                <span id="resilienceScoreLine" class="text-[11px] font-semibold text-slate-700"></span>
+                <button type="button" id="logResilienceSessionBtn" class="px-2.5 py-1 text-[11px] font-extrabold bg-burgundy-700 text-white shrink-0">+ שמור סשן חוסן</button>
+              </div>
+              <p class="text-[10px] text-slate-500 leading-snug">
+                🔒 <strong>פרטיות:</strong> המדד נשמר אישית במכשיר שלך בלבד ורק את רואה אותו. איך מתקדמים? סמני תחושות אחרי אימון, השלימי מחזור נשימה (2+ דק׳) ושמרי סשן חוסן.
+              </p>
             </div>
           </div>
         </div>
@@ -1012,7 +1056,7 @@
             <h3 class="text-lg font-extrabold text-burgundy-700 mb-3">מה חשוב לדעת לפני שנרשמות?</h3>
             <ul class="space-y-2.5 text-sm text-slate-700">
               <li class="flex items-start gap-2"><i data-lucide="waves" class="w-4 h-4 text-ocean-600 shrink-0 mt-0.5"></i><span><strong>אימון יומי לפי תחזית:</strong> אימון אחד מרוכז ביום במיקום הטוב ביותר לתנאי הים, עם מדריכים מוסמכים וניתוח וידאו.</span></li>
-              <li class="flex items-start gap-2"><i data-lucide="utensils" class="w-4 h-4 text-coral-500 shrink-0 mt-0.5"></i><span><strong>התאמה תזונתית (כולל ללא גלוטן):</strong> ארוחות מקומיות טריות עם התאמה מלאה לללא גלוטן.</span></li>
+              <li class="flex items-start gap-2"><i data-lucide="utensils" class="w-4 h-4 text-coral-500 shrink-0 mt-0.5"></i><span><strong>התאמה תזונתית אישית:</strong> ארוחות מקומיות טריות ומזינות המותאמות אישית לצרכי המשתתפות.</span></li>
               <li class="flex items-start gap-2"><i data-lucide="sun" class="w-4 h-4 text-burgundy-700 shrink-0 mt-0.5"></i><span><strong>אווירת קהילה וליווי אישי:</strong> וילה מפנקת קרוב לחוף, תרגולי מוביליטי ושחרור, וזמן חופשי ליהנות מהאי.</span></li>
             </ul>
           </div>
@@ -1326,9 +1370,11 @@
         <span class="font-display font-bold text-3xl tracking-wider text-white">SHIKMASTER</span>
         <span class="text-xs text-rose-200">© 2026 Gym Surf Academy · איזון, כוח וזרימה</span>
       </div>
-      <div class="flex items-center gap-5 text-xs font-bold">
+      <div class="flex flex-wrap items-center justify-center sm:justify-end gap-4 sm:gap-5 text-xs font-bold">
+        <button type="button" data-legal="privacy" class="legal-open-btn text-cream-100 hover:text-coral-200 transition underline-offset-4 hover:underline">מדיניות פרטיות</button>
+        <button type="button" data-legal="accessibility" class="legal-open-btn text-cream-100 hover:text-coral-200 transition underline-offset-4 hover:underline">הצהרת נגישות</button>
+        <button type="button" data-legal="terms" class="legal-open-btn text-cream-100 hover:text-coral-200 transition underline-offset-4 hover:underline">תנאי שימוש</button>
         <a href="https://shikmaster.com" target="_blank" rel="noopener noreferrer" class="text-cream-100 hover:text-coral-200 transition">shikmaster.com</a>
-        
       </div>
     </div>
   </footer>
@@ -1390,6 +1436,26 @@
           <span id="cartTotalVal">₪0</span>
         </div>
         <button type="button" id="checkoutBtn" class="btn-shik-primary w-full py-3 font-bold text-sm">שליחת הזמנה לשיקי (ביט / פייבוקס)</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- LEGAL / PRIVACY / ACCESSIBILITY MODAL -->
+  <div id="legalModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="legalModalTitle">
+    <div class="bg-cream-100 border-t-4 border-t-burgundy-700 max-w-lg w-full p-6 shadow-2xl space-y-4 max-h-[85vh] flex flex-col">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <span class="text-[11px] font-extrabold text-ocean-700">SHIKMASTER · מידע משפטי ונגישות</span>
+          <h3 id="legalModalTitle" class="text-xl font-extrabold text-burgundy-700 mt-0.5"></h3>
+        </div>
+        <button type="button" id="closeLegalModalBtn" class="p-1.5 text-burgundy-700 hover:bg-cream-200" aria-label="סגירה">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="legalModalBody" class="overflow-y-auto text-xs sm:text-sm text-slate-700 leading-relaxed space-y-3 pr-1"></div>
+      <div class="pt-2 border-t border-cream-300 flex justify-end">
+        <button type="button" id="confirmLegalModalBtn" class="btn-shik-primary px-5 py-2 text-xs font-extrabold">סגירה</button>
       </div>
     </div>
   </div>
@@ -1928,26 +1994,30 @@
         '9090': {
           gymTitle: 'ישיבת 90/90 ורוטציית ירך נקייה',
           surfTitle: 'בוטום-טרן עמוק ופופ-אפ בלי קריסת ברך',
-          why: 'בגלישה, הרגל האחורית חייבת לבצע רוטציה פנימית של הירך כדי שהברך תישאר קרובה לקו הגוף בלי שהאגן ייפתח הצידה. ישיבת 90/90 מבודדת בדיוק את התנועה הזו ומונעת עומס על הגב התחתון והברך.',
-          cue: 'דגש ביומכני: גב זקוף וירך מסתובבת בתוך המפרק — לא לגלגל את האגן לאחור.'
+          why: 'בגלישה, הברך האחורית חייבת להסתובב פנימה לכיוון החרטום כדי לשמור על משקל מאוזן על ה-Rail. כשמפרק הירך נוקשה, הברך "נשברת" פנימה או שהגב התחתון מתעגל. ישיבת 90/90 משחררת את הירך בדיוק בזווית הזו.',
+          directImpact: 'מאפשרת לדחוף את הרגל הקדמית קדימה בפופ-אפ חלק בלי להיתקע עם הברך, ולרדת נמוך בבוטום-טרן בלי לאבד יציבות.',
+          cue: 'דגש ביומכני: גב זקוף, שתי הברכיים ב-90° והתנועה מגיעה מתוך מפרק הירך — לא מגלגול האגן לאחור.'
         },
         salto: {
           gymTitle: 'סלטה — ניתור אנכי, כינוס (Tuck) ונחיתה בולמת',
-          surfTitle: 'תזמון פופ-אפ חד, תמרוני אוויר וספיגת נחיתה על הגלשן',
-          why: 'בסלטה לומדים שתי מיומנויות קריטיות לגלישה: (1) צמצום רדיוס הגוף כדי להסתובב מהר בלי לאבד שליטה, ו-(2) בלימת נחיתה מאוזנת בקרסול–ברך–ירך כדי שהברכיים לא יקרסו פנימה בזעזוע.',
-          cue: 'דגש ביומכני: קודם גובה ודחיפה מלאה, ורק אחר כך משיכה ובלימה שקטה בנחיתה.'
+          surfTitle: 'פופ-אפ מתפרץ, מודעות אווירית וספיגת גל שבור',
+          why: 'סלטה היא לא רק אקרובטיקה: משיכת הברכיים המהירה לחזה באוויר (Tuck) היא בדיוק אותו כיווץ של כופפי הירך והבטן שמביא את הרגליים מתחת לגוף בשבריר שנייה בפופ-אפ, והנחיתה הרכה מלמדת את הברכיים והקרסוליים לספוג זעזוע בלי לקרוס.',
+          directImpact: 'פופ-אפ מהיר יותר בים תלול, פחות פציעות ברכיים ונחיתה יציבה בגלים שבורים או קפיצות.',
+          cue: 'דגש ביומכני: קודם דחיפה מלאה למעלה, ואז משיכת ברכיים מהירה ונחיתה שקטה עם ברכיים בקו הבהונות.'
         },
         handstand: {
-          gymTitle: 'עמידת ידיים — יישור קו מרכז כובד',
-          surfTitle: 'שליטה במרכז הכובד על הגלשן בסיבובים ונחיתות',
-          why: 'עמידת ידיים מלמדת את המוח לזהות סטייה של סנטימטר במרכז הכובד ולתקן אותה מיד דרך כפות הידיים והליבה — בדיוק כמו כפות הרגליים על הגלשן בזמן פאמפינג או Cutback.',
-          cue: 'דגש ביומכני: דחיפה אקטיבית מהכתפיים ושמירה על אגן ניטרלי בקו ישר.'
+          gymTitle: 'עמידת ידיים — יישור ציר מרכז כובד',
+          surfTitle: 'איזון זעיר על הגלשן בפאמפינג וסיבובים',
+          why: 'בעמידת ידיים אין לך מישור תמיכה רחב — כל תזוזה של 2 ס״מ באגן מורגשת מיד בכפות הידיים. המוח לומד לתקן סטיות מרכז כובד דרך אצבעות כף היד והכתפיים, בדיוק כמו שכפות הרגליים מתקנות לחץ קצות-אצבעות מול עקב על הגלשן.',
+          directImpact: 'שליטה חדה בחלוקת משקל 50/50, פחות נפילות אחורה/קדימה בסיבובים וחיזוק חגורת כתפיים לחתירה.',
+          cue: 'דגש ביומכני: דחיפה אקטיבית מהכתפיים למעלה, בטן אסופה ומניעת הקשתה בגב התחתון.'
         },
         hollow: {
-          gymTitle: 'גוף חלול (Hollow Body) ושליטת ליבה',
-          surfTitle: 'חתירה יעילה בלי כאבי גב תחתון',
-          why: 'בלי כוח ליבה ניטרלי, חתירה ממושכת שוחקת את הגב התחתון ומבזבזת כוח. תרגול Hollow מחבר בין פלג הגוף העליון לתחתון כיחידה אחת.',
-          cue: 'דגש ביומכני: הצמדת הגב התחתון למזרן בשליטה ונשימה סדירה.'
+          gymTitle: 'גוף חלול (Hollow Body) ונדנדת Hollow↔Arch',
+          surfTitle: 'חתירה חזקה בלי כאבי גב תחתון + הפרדת חזה',
+          why: 'הרבה גולשות מרימות את הראש בחתירה על ידי כיווץ הגב התחתון — מה שגורם לכאבים ולשקיעת החרטום. תרגול Hollow מלמד להחזיק את האגן והליבה כיחידה יציבה, ו-Arch מלמד להרים רק את הגב העליון והשכמות.',
+          directImpact: 'יותר כוח ומהירות בחתירה מול סטים, פחות עייפות בגב התחתון ותחושת ״גלשן יציב״ במים.',
+          cue: 'דגש ביומכני: הגב התחתון נשאר צמוד לרצפה ב-Hollow; ב-Arch פותחים חזה מתוך השכמות.'
         }
       };
 
@@ -1963,8 +2033,8 @@
       const SEQUENCE_DATA = {
         popup: [
           { step: '1. ניידות 90/90 (סטודיו)', detail: 'ישיבת 90/90 + מעברי ירך איטיים ללא ידיים (2 דק׳ / 30 שנ׳ לצד)', sec: 30 },
-          { step: '2. כוח דחיפה מהתעמלות', detail: 'דחיפת שכמות על קוביות + משיכת ברכיים מהירה לחזה (3×20 שנ׳)', sec: 30 },
-          { step: '3. יישום פופ-אפ', detail: 'מעבר מ-90/90 לעמידת גלישה נמוכה — 3×6 חזרות עם צילום לבדיקה', sec: 45 }
+          { step: '2. כוח דחיפה מהתעמלות (על קוביות)', detail: 'ישיבה בין שתי קוביות יוגה: דוחפים את הקוביות מטה בזרועות ישרות כדי לנתק את האגן מהרצפה ומושכים ברכיים לחזה (3×20 שנ׳) — יוצר מרווח מדויק להעברת הרגליים בפופ-אפ.', sec: 30 },
+          { step: '3. יישום פופ-אפ מ-90/90', detail: 'מתחילים מישיבת 90/90, מעבירים משקל קדימה מעל השוק הקדמית ועולים ישר לעמידת גלישה נמוכה בלי שהאגן יזנק למעלה (3×6 לצד, רצוי לצלם).', sec: 45 }
         ],
         paddle: [
           { step: '1. שחרור ירך וחזה (90/90)', detail: 'ישיבת 90/90 + פתיחת כתף ובית חזה ברוטציה (2 דק׳)', sec: 45 },
@@ -2037,6 +2107,7 @@
             </div>
           </div>
           <p class="text-xs text-slate-700 leading-relaxed">${d.why}</p>
+          <div class="text-xs bg-ocean-50 border border-ocean-600/30 p-2.5 text-slate-800"><strong class="text-ocean-800">התוצאה המיידית במים:</strong> ${d.directImpact || ''}</div>
           <div class="text-xs font-bold text-burgundy-700 bg-cream-50 px-3 py-2 border-r-4 border-r-coral-500">${d.cue}</div>
         `;
       }
@@ -2470,9 +2541,23 @@
       let angleToolActive = false;
       let anglePoints = [];
       let completedAngles = [];
+      let drawToolActive = false;
+      let isDrawingStroke = false;
+      let freehandStrokes = [];
+      let currentStroke = [];
+      let videoZoom = 1;
+      let videoFlipped = false;
       let abStart = null;
       let abEnd = null;
       let abLoopActive = false;
+
+      function applyVideoTransform() {
+        const sx = videoFlipped ? -videoZoom : videoZoom;
+        const t = `scale(${sx}, ${videoZoom})`;
+        videoEl.style.transform = t;
+        document.getElementById('ghostFrameImg').style.transform = t;
+        drawCanvas.style.transform = `scale(${videoZoom})`;
+      }
 
       function syncCanvasSize() {
         const rect = document.getElementById('videoStageWrapper').getBoundingClientRect();
@@ -2578,6 +2663,23 @@
 
         completedAngles.forEach(item => drawAngleSet(item.pts, item.deg));
         if (anglePoints.length > 0) drawAngleSet(anglePoints);
+
+        // Freehand telestrator strokes
+        const drawStrokePath = pts => {
+          if (pts.length < 2) return;
+          ctx.save();
+          ctx.strokeStyle = '#E86F51';
+          ctx.lineWidth = Math.max(3, W * 0.005);
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'round';
+          ctx.beginPath();
+          ctx.moveTo(pts[0].x * W, pts[0].y * H);
+          for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x * W, pts[i].y * H);
+          ctx.stroke();
+          ctx.restore();
+        };
+        freehandStrokes.forEach(drawStrokePath);
+        if (currentStroke.length > 1) drawStrokePath(currentStroke);
       }
 
       window.addEventListener('resize', syncCanvasSize);
@@ -2697,12 +2799,84 @@
         }
       });
 
+      const drawToolBtn = document.getElementById('toggleDrawToolBtn');
+      drawToolBtn.addEventListener('click', () => {
+        if (!videoEl.src) { showToast('טעני קודם סרטון כדי לצייר עליו.'); return; }
+        drawToolActive = !drawToolActive;
+        if (drawToolActive) {
+          angleToolActive = false;
+          angleToolBtn.className = 'px-3 py-1 text-xs font-bold bg-ocean-50 border border-ocean-600 text-ocean-800 hover:bg-ocean-100 inline-flex items-center gap-1';
+          angleLivePill.classList.add('hidden');
+          videoEl.pause();
+          drawCanvas.classList.remove('hidden', 'pointer-events-none');
+          drawCanvas.classList.add('cursor-crosshair');
+          drawToolBtn.className = 'px-3 py-1 text-xs font-bold bg-coral-500 text-white inline-flex items-center gap-1';
+          syncCanvasSize();
+          showToast('מצב ציור פעיל — סמני קווים או עיגולים ישירות על הסרטון!');
+        } else {
+          drawCanvas.classList.add('pointer-events-none');
+          drawCanvas.classList.remove('cursor-crosshair');
+          drawToolBtn.className = 'px-3 py-1 text-xs font-bold bg-white border border-coral-500 text-coral-600 hover:bg-coral-50 inline-flex items-center gap-1';
+        }
+      });
+
+      const getCanvasNormPt = e => {
+        const rect = drawCanvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return {
+          x: Math.max(0, Math.min(1, (clientX - rect.left) / rect.width)),
+          y: Math.max(0, Math.min(1, (clientY - rect.top) / rect.height))
+        };
+      };
+      const startDraw = e => {
+        if (!drawToolActive) return;
+        e.preventDefault();
+        isDrawingStroke = true;
+        currentStroke = [getCanvasNormPt(e)];
+      };
+      const moveDraw = e => {
+        if (!drawToolActive || !isDrawingStroke) return;
+        e.preventDefault();
+        currentStroke.push(getCanvasNormPt(e));
+        renderBiomechCanvas();
+      };
+      const endDraw = () => {
+        if (!drawToolActive || !isDrawingStroke) return;
+        isDrawingStroke = false;
+        if (currentStroke.length > 1) freehandStrokes.push([...currentStroke]);
+        currentStroke = [];
+        renderBiomechCanvas();
+      };
+      drawCanvas.addEventListener('mousedown', startDraw);
+      drawCanvas.addEventListener('mousemove', moveDraw);
+      window.addEventListener('mouseup', endDraw);
+      drawCanvas.addEventListener('touchstart', startDraw, { passive: false });
+      drawCanvas.addEventListener('touchmove', moveDraw, { passive: false });
+      window.addEventListener('touchend', endDraw);
+
+      document.getElementById('cycleZoomBtn').addEventListener('click', () => {
+        videoZoom = videoZoom === 1 ? 1.5 : (videoZoom === 1.5 ? 2 : 1);
+        document.getElementById('cycleZoomBtn').textContent = `זום: ${videoZoom}x`;
+        applyVideoTransform();
+      });
+
+      document.getElementById('flipVideoBtn').addEventListener('click', () => {
+        videoFlipped = !videoFlipped;
+        document.getElementById('flipVideoBtn').className = videoFlipped
+          ? 'px-2.5 py-1 text-xs font-bold bg-burgundy-700 text-white'
+          : 'px-2.5 py-1 text-xs font-bold bg-white border border-cream-300 text-burgundy-700 hover:bg-cream-100';
+        applyVideoTransform();
+      });
+
       document.getElementById('clearAnglesBtn').addEventListener('click', () => {
         completedAngles = [];
         anglePoints = [];
+        freehandStrokes = [];
+        currentStroke = [];
         document.getElementById('angleFeedbackBox').classList.add('hidden');
         renderBiomechCanvas();
-        showToast('הזוויות נוקו מהמסך.');
+        showToast('הזוויות והציורים נוקו מהמסך.');
       });
 
       document.getElementById('snapshotFrameBtn').addEventListener('click', () => {
@@ -3397,38 +3571,104 @@
         copyText(window.location.href, 'הקישור הועתק! הדביקי אותו ב-Safari או Chrome והוסיפי למסך הבית.');
       });
 
-      // ===== SHIKMASTER 3 SIGNATURE LAB MODULES =====
+      // ===== SHIKMASTER 3 SIGNATURE LAB MODULES (WITH VOICE & AUDIO CHIME) =====
+      let audioCtx = null;
+      function playSoftChime(freq = 528, duration = 0.28, vol = 0.14) {
+        try {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return;
+          if (!audioCtx) audioCtx = new Ctx();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+          gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(vol, audioCtx.currentTime + 0.04);
+          gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + duration + 0.02);
+        } catch (err) {}
+      }
+
+      function speakHebrewCue(text, opts = {}) {
+        try {
+          if (!('speechSynthesis' in window)) return;
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(text);
+          utter.lang = 'he-IL';
+          const voices = window.speechSynthesis.getVoices();
+          const heVoice = voices.find(v => (v.lang || '').toLowerCase().startsWith('he'));
+          if (heVoice) utter.voice = heVoice;
+          utter.rate = opts.rate || 0.92;
+          utter.pitch = opts.pitch || 1.0;
+          utter.volume = 1.0;
+          window.speechSynthesis.speak(utter);
+        } catch (err) {}
+      }
+
       // A. Reactive "Live Ocean" Perturbation Mode
       const REACTIVE_CUES = [
         { main: 'דחיסה נמוכה עכשיו!', sub: 'רדי בברכיים ובאגן — שמרי על גב זקוף' },
         { main: 'מבט קדימה שמאלה!', sub: 'סובבי ראש וכתפיים לפני האגן' },
         { main: 'מבט קדימה ימינה!', sub: 'נעילת מבט על שפת הגל' },
         { main: 'פופ-אפ נקי!', sub: 'קפיצה רכה לעמידת גלישה מאוזנת 50/50' },
-        { main: 'נשיפה ארוכה + שחרור כתפיים!', sub: 'הרפי מתח מהצוואר והלסת תוך כדי איזון' },
-        { main: 'גל נסגר — בלימה!', sub: 'ספגי בברכיים ובקרסוליים בלי להסתכל למטה' }
+        { main: 'נשיפה ארוכה ושחרור כתפיים!', sub: 'הרפי מתח מהצוואר והלסת תוך כדי איזון' },
+        { main: 'גל נסגר, בלימה!', sub: 'ספגי בברכיים ובקרסוליים בלי להסתכל למטה' }
       ];
       let reactiveTimer = null;
+      let reactiveTickTimer = null;
+      let reactiveVoiceOn = true;
+      let reactiveSecLeft = 6;
+      const reactiveVoiceBtn = document.getElementById('reactiveVoiceToggle');
+      reactiveVoiceBtn.addEventListener('click', () => {
+        reactiveVoiceOn = !reactiveVoiceOn;
+        reactiveVoiceBtn.textContent = reactiveVoiceOn ? '🔊 קול מופעל' : '🔇 שקט';
+        if (!reactiveVoiceOn && 'speechSynthesis' in window) window.speechSynthesis.cancel();
+      });
+
       document.getElementById('startReactiveBtn').addEventListener('click', () => {
         clearInterval(reactiveTimer);
+        clearInterval(reactiveTickTimer);
+        playSoftChime(660, 0.2, 0.15);
+        const pill = document.getElementById('reactiveCountdownPill');
+        pill.classList.remove('hidden');
         const triggerCue = () => {
           const item = REACTIVE_CUES[Math.floor(Math.random() * REACTIVE_CUES.length)];
           document.getElementById('reactiveCueText').textContent = item.main;
           document.getElementById('reactiveCueSub').textContent = item.sub;
+          reactiveSecLeft = 6;
+          pill.textContent = `פקודה הבאה בעוד ${reactiveSecLeft} שנ׳`;
+          if (reactiveVoiceOn) {
+            playSoftChime(587, 0.18, 0.16);
+            speakHebrewCue(item.main, { rate: 0.98 });
+          }
         };
         triggerCue();
         reactiveTimer = setInterval(triggerCue, 6000);
-        showToast('מצב ״ים חי״ הופעל — הגיבי לפקודות בלי להוריד מבט!');
+        reactiveTickTimer = setInterval(() => {
+          reactiveSecLeft = Math.max(1, reactiveSecLeft - 1);
+          pill.textContent = `פקודה הבאה בעוד ${reactiveSecLeft} שנ׳`;
+        }, 1000);
+        showToast('מצב ״ים חי״ הופעל!');
       });
+
       document.getElementById('stopReactiveBtn').addEventListener('click', () => {
         clearInterval(reactiveTimer);
+        clearInterval(reactiveTickTimer);
         reactiveTimer = null;
+        reactiveTickTimer = null;
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        document.getElementById('reactiveCountdownPill').classList.add('hidden');
         document.getElementById('reactiveCueText').textContent = 'הסתיים סבב ״ים חי״';
         document.getElementById('reactiveCueSub').textContent = 'קחי נשימה עמוקה לפני הסט הבא';
       });
 
-      // B. "Eyes on the Wave" Non-Vision Guided Sequence
+      // B. "Eyes on the Wave" Non-Vision Guided Sequence (with Stop & Voice)
       const NON_VIS_STEPS = [
-        { title: 'שלב 1 מתוך 4', sec: 20, text: 'עמידת גלישה בעיניים עצומות (או מבט נעול לנקודה גבוהה) — הרגישי חלוקת משקל 50/50 בכפות הרגליים.' },
+        { title: 'שלב 1 מתוך 4', sec: 20, text: 'עמידת גלישה בעיניים עצומות או מבט נעול לנקודה גבוהה — הרגישי חלוקת משקל 50/50 בכפות הרגליים.' },
         { title: 'שלב 2 מתוך 4', sec: 25, text: 'מעבר איטי מישיבת 90/90 מצד לצד בלי ידיים ובלי להסתכל למטה — הקשיבי לתנועה בתוך מפרק הירך.' },
         { title: 'שלב 3 מתוך 4', sec: 20, text: 'פופ-אפ נקי עם מבט נעול קדימה — בדקי רק אחרי הנחיתה שכפות הרגליים בקו מרכז הגלשן.' },
         { title: 'שלב 4 מתוך 4', sec: 20, text: 'נחיתה שקטה על רגל אחת + ייצוב בקרסול למשך 5 שניות לפני החלפת צד.' }
@@ -3436,77 +3676,147 @@
       let nonVisIdx = 0;
       let nonVisInterval = null;
       let nonVisSec = 20;
-      function renderNonVisStep() {
+      let nonVisVoiceOn = true;
+      const nonVisVoiceBtn = document.getElementById('nonVisVoiceToggle');
+      nonVisVoiceBtn.addEventListener('click', () => {
+        nonVisVoiceOn = !nonVisVoiceOn;
+        nonVisVoiceBtn.textContent = nonVisVoiceOn ? '🔊 הנחיה קולית' : '🔇 שקט';
+        if (!nonVisVoiceOn && 'speechSynthesis' in window) window.speechSynthesis.cancel();
+      });
+
+      function renderNonVisStep(announce = false) {
         const s = NON_VIS_STEPS[nonVisIdx];
         document.getElementById('nonVisStepTitle').textContent = s.title;
         document.getElementById('nonVisInstruction').textContent = s.text;
         document.getElementById('nonVisTimer').textContent = '00:' + String(nonVisSec).padStart(2, '0');
+        if (announce && nonVisVoiceOn) {
+          playSoftChime(523, 0.25, 0.14);
+          speakHebrewCue(s.title + '. ' + s.text, { rate: 0.88 });
+        }
       }
       document.getElementById('startNonVisBtn').addEventListener('click', () => {
         clearInterval(nonVisInterval);
         nonVisSec = NON_VIS_STEPS[nonVisIdx].sec;
-        renderNonVisStep();
+        renderNonVisStep(true);
         nonVisInterval = setInterval(() => {
           nonVisSec -= 1;
           if (nonVisSec <= 0) {
             nonVisIdx = (nonVisIdx + 1) % NON_VIS_STEPS.length;
             nonVisSec = NON_VIS_STEPS[nonVisIdx].sec;
+            renderNonVisStep(true);
             showToast('מעבר לשלב הבא!');
+          } else {
+            renderNonVisStep(false);
           }
-          renderNonVisStep();
         }, 1000);
+      });
+      document.getElementById('stopNonVisBtn').addEventListener('click', () => {
+        clearInterval(nonVisInterval);
+        nonVisInterval = null;
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        showToast('האימון נעצר.');
       });
       document.getElementById('nextNonVisBtn').addEventListener('click', () => {
         clearInterval(nonVisInterval);
+        nonVisInterval = null;
         nonVisIdx = (nonVisIdx + 1) % NON_VIS_STEPS.length;
         nonVisSec = NON_VIS_STEPS[nonVisIdx].sec;
-        renderNonVisStep();
+        renderNonVisStep(false);
       });
 
-      // C. Breath Pacer (4s Inhale / 6s Exhale) + Resilience Check-in
+      // C. Multi-Protocol Breathing (with Soft Voice for Eyes Closed) + Resilience Score
+      const BREATH_PROTOCOLS = {
+        calm_4_6: [
+          { label: 'שאיפה רגועה דרך האף', voice: 'שאיפה רגועה', sec: 4, freq: 432 },
+          { label: 'נשיפה איטית ושחרור כתפיים', voice: 'נשיפה איטית, לשחרר כתפיים', sec: 6, freq: 340 }
+        ],
+        box_4_4: [
+          { label: 'שאיפה עמוקה', voice: 'שאיפה', sec: 4, freq: 432 },
+          { label: 'החזקת אוויר רגועה', voice: 'עצירה רכה', sec: 4, freq: 480 },
+          { label: 'נשיפה איטית ומלאה', voice: 'נשיפה איטית', sec: 4, freq: 340 },
+          { label: 'שהייה בשקט בלי אוויר', voice: 'מנוחה רכה', sec: 4, freq: 320 }
+        ],
+        sigh_double: [
+          { label: 'שאיפה ראשונה דרך האף', voice: 'שאיפה', sec: 2, freq: 432 },
+          { label: 'שאיפת השלמה קצרה למעלה', voice: 'ועוד שאיפה קטנה', sec: 1, freq: 512 },
+          { label: 'נשיפה ארוכה ופורקת מתח', voice: 'נשיפה ארוכה, לשחרר הכל', sec: 7, freq: 330 }
+        ],
+        wipeout_4_2_8: [
+          { label: 'שאיפה עמוקה ושקטה', voice: 'שאיפה עמוקה', sec: 4, freq: 432 },
+          { label: 'עצירה רגועה — הלב מאט', voice: 'עצירה שקטה', sec: 2, freq: 470 },
+          { label: 'נשיפה איטית — שקט מתחת למים', voice: 'נשיפה איטית וארוכה', sec: 8, freq: 315 }
+        ]
+      };
       let breathInterval = null;
-      let breathTick = 0;
+      let breathPhaseIdx = 0;
+      let breathSecLeft = 0;
+      let breathVoiceOn = true;
       const breathLabel = document.getElementById('breathPhaseLabel');
       const breathBtn = document.getElementById('toggleBreathPacerBtn');
+      const breathModeSelect = document.getElementById('breathModeSelect');
+      const breathVoiceBtn = document.getElementById('breathVoiceToggle');
+
+      breathVoiceBtn.addEventListener('click', () => {
+        breathVoiceOn = !breathVoiceOn;
+        breathVoiceBtn.textContent = breathVoiceOn ? '🔊 קול בעצימת עיניים' : '🔇 שקט';
+        if (!breathVoiceOn && 'speechSynthesis' in window) window.speechSynthesis.cancel();
+      });
+
+      function stopBreathPacer() {
+        clearInterval(breathInterval);
+        breathInterval = null;
+        breathBtn.textContent = 'הפעל נשימה';
+        breathLabel.textContent = 'מוכנה? עצמי עיניים ולחצי הפעל';
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      }
+      breathModeSelect.addEventListener('change', () => { if (breathInterval) stopBreathPacer(); });
+
       breathBtn.addEventListener('click', () => {
-        if (breathInterval) {
-          clearInterval(breathInterval);
-          breathInterval = null;
-          breathBtn.textContent = 'הפעל נשימה';
-          breathLabel.textContent = 'קצב מרגיע: 4 שנ׳ שאיפה ← 6 שנ׳ נשיפה';
-          return;
-        }
-        breathTick = 0;
+        if (breathInterval) { stopBreathPacer(); return; }
+        const phases = BREATH_PROTOCOLS[breathModeSelect.value] || BREATH_PROTOCOLS.calm_4_6;
+        breathPhaseIdx = 0;
+        breathSecLeft = phases[0].sec;
         breathBtn.textContent = 'עצור';
-        const stepBreath = () => {
-          const mod = breathTick % 10;
-          if (mod < 4) {
-            breathLabel.textContent = `שאיפה רגועה דרך האף... (${4 - mod})`;
-          } else {
-            breathLabel.textContent = `נשיפה איטית ושחרור כתפיים... (${10 - mod})`;
+        const announcePhase = p => {
+          if (breathVoiceOn) {
+            playSoftChime(p.freq, 0.45, 0.1);
+            speakHebrewCue(p.voice, { rate: 0.78, pitch: 0.92 });
           }
-          breathTick += 1;
         };
-        stepBreath();
-        breathInterval = setInterval(stepBreath, 1000);
+        announcePhase(phases[0]);
+        breathLabel.textContent = `${phases[0].label}... (${breathSecLeft})`;
+        breathInterval = setInterval(() => {
+          breathSecLeft -= 1;
+          if (breathSecLeft <= 0) {
+            breathPhaseIdx = (breathPhaseIdx + 1) % phases.length;
+            const nextP = phases[breathPhaseIdx];
+            breathSecLeft = nextP.sec;
+            announcePhase(nextP);
+          }
+          const curP = phases[breathPhaseIdx];
+          breathLabel.textContent = `${curP.label}... (${breathSecLeft})`;
+        }, 1000);
       });
 
       if (!state.resilienceTags) state.resilienceTags = {};
+      if (typeof state.resilienceSessions !== 'number') state.resilienceSessions = 0;
       function renderResilienceTags() {
         let count = 0;
         document.querySelectorAll('.resilience-btn').forEach(btn => {
           const active = !!state.resilienceTags[btn.dataset.resilience];
           if (active) count++;
           btn.className = active
-            ? 'resilience-btn p-2 border border-burgundy-700 bg-burgundy-700 text-white'
-            : 'resilience-btn p-2 border border-cream-300 bg-cream-50 hover:bg-ocean-50 text-slate-800';
+            ? 'resilience-btn p-1.5 border border-burgundy-700 bg-burgundy-700 text-white'
+            : 'resilience-btn p-1.5 border border-cream-300 bg-white hover:bg-ocean-50 text-slate-800';
         });
+        const pct = Math.min(100, Math.round((count * 20) + Math.min(state.resilienceSessions, 4) * 10));
+        const stage = pct >= 80 ? 'שליטה ושקט במים' : (pct >= 40 ? 'שלב זרימה' : 'שלב בסיס');
+        const badge = document.getElementById('resiliencePctBadge');
+        const bar = document.getElementById('resilienceProgressBar');
         const line = document.getElementById('resilienceScoreLine');
-        if (line) {
-          line.textContent = count > 0
-            ? `נשמר במדד החוסן שלך (${count}/3 תחושות שחרור וביטחון היום)`
-            : 'סמני תחושות אחרי האימון למעקב חוסן אישי';
-        }
+        if (badge) badge.textContent = `${pct}% · ${stage}`;
+        if (bar) bar.style.width = `${pct}%`;
+        if (line) line.textContent = `סשנים שמורים: ${state.resilienceSessions} · סימונים היום: ${count}/3`;
       }
       document.querySelectorAll('.resilience-btn').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -3516,7 +3826,67 @@
           renderResilienceTags();
         });
       });
+      document.getElementById('logResilienceSessionBtn').addEventListener('click', () => {
+        state.resilienceSessions = (state.resilienceSessions || 0) + 1;
+        saveState();
+        renderResilienceTags();
+        showToast('סשן החוסן נשמר! המדד שלך עלה.');
+      });
       renderResilienceTags();
+
+      // ===== LEGAL / PRIVACY / ACCESSIBILITY MODAL =====
+      const LEGAL_DOCS = {
+        privacy: {
+          title: 'מדיניות פרטיות — SHIKMASTER',
+          body: `
+            <p><strong>1. כללי:</strong> אפליקציית <strong>SHIKMASTER — Gym Surf Academy</strong> מופעלת כשירות דיגיטלי למתאמנים ולקוחות האקדמיה (<a href="https://shikmaster.com" target="_blank" rel="noopener noreferrer" class="text-ocean-700 underline">shikmaster.com</a>).</p>
+            <p><strong>2. שמירת מידע מקומית:</strong> נתוני התקדמות באימונים, סימוני תרגילים, סל קניות והעדפות אישיות נשמרים <strong>מקומית בדפדפן שלך בלבד</strong> (LocalStorage) ואינם מועברים או נמכרים לצדדים שלישיים.</p>
+            <p><strong>3. מעבדת תנועה ווידאו (Vision Lab):</strong> סרטונים שנטענים לניתוח במעבדת התנועה מעובדים מקומית על המכשיר שלך ואינם מועלים לשרתים חיצוניים.</p>
+            <p><strong>4. טפסי הרשמה והזמנה:</strong> שליחת פרטי הרשמה לאימון או הזמנה מהחנות מתבצעת ביוזמתך הישירה מול צוות SHIKMASTER.</p>
+            <p><strong>5. יצירת קשר ופרטיות:</strong> לכל שאלה, בקשה לעדכון או הסרת פרטים ניתן לפנות לשיקי מטרני במייל <a href="mailto:shiki.m10@gmail.com" class="text-ocean-700 underline">shiki.m10@gmail.com</a>.</p>
+          `
+        },
+        accessibility: {
+          title: 'הצהרת נגישות — SHIKMASTER',
+          body: `
+            <p><strong>מחויבות לנגישות:</strong> אקדמיית <strong>SHIKMASTER</strong> פועלת כדי להנגיש את השירותים הדיגיטליים שלה לאנשים עם מוגבלות, בהתאם לעקרונות תקן ישראלי ת״י 5568 והנחיות WCAG 2.1 ברמה AA.</p>
+            <p><strong>התאמות שבוצעו באפליקציה:</strong></p>
+            <ul class="list-disc pr-5 space-y-1">
+              <li>מבנה סמנטי ברור, כותרות מדורגות ותמיכה מלאה בכיווניות עברית (RTL).</li>
+              <li>ניגודיות צבעים גבוהה בין טקסט לרקע ותמיכה בניווט מקלדת.</li>
+              <li>התאמה למסכי מובייל וגודל גופן מינימלי בשדות קלט למניעת תקלות זום.</li>
+              <li>תיאורי טקסט חלופי (Alt) לתמונות מותג ומוצרים.</li>
+            </ul>
+            <p><strong>פנייה בנושא נגישות:</strong> נתקלת בקושי או בהצעה לשיפור? ניתן לפנות ישירות לשיקי מטרני במייל <a href="mailto:shiki.m10@gmail.com" class="text-ocean-700 underline">shiki.m10@gmail.com</a> ונשמח לסייע בהקדם.</p>
+          `
+        },
+        terms: {
+          title: 'תנאי שימוש וזכויות יוצרים — SHIKMASTER',
+          body: `
+            <p><strong>1. זכויות יוצרים וקניין רוחני:</strong> © 2026 SHIKMASTER — Gym Surf Academy. כל הזכויות על המותג, הלוגו, שיטת האימון, התכנים במעבדת התנועה והחומרים הדיגיטליים שמורות לאקדמיה. אין להעתיק או להפיץ תכנים לשימוש מסחרי ללא אישור מראש.</p>
+            <p><strong>2. אחריות וכשירות רפואית:</strong> תרגילי התנועה, ההדגמות והנשימות באפליקציה נועדו להכוונה מקצועית ואינם מהווים ייעוץ רפואי. השתתפות באימונים כפופה להצהרת בריאות תקינה.</p>
+            <p><strong>3. מחירים ולוחות זמנים:</strong> מועדי האימונים, הזמינות ומחירי המוצרים כפופים לעדכונים שוטפים ולאישור סופי מול צוות SHIKMASTER או באתר <a href="https://shikmaster.com" target="_blank" rel="noopener noreferrer" class="text-ocean-700 underline">shikmaster.com</a>.</p>
+          `
+        }
+      };
+      const legalModal = document.getElementById('legalModal');
+      const closeLegalModal = () => {
+        legalModal.classList.add('hidden');
+        legalModal.classList.remove('flex');
+      };
+      document.querySelectorAll('.legal-open-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const doc = LEGAL_DOCS[btn.dataset.legal];
+          if (!doc) return;
+          document.getElementById('legalModalTitle').textContent = doc.title;
+          document.getElementById('legalModalBody').innerHTML = doc.body;
+          legalModal.classList.remove('hidden');
+          legalModal.classList.add('flex');
+        });
+      });
+      document.getElementById('closeLegalModalBtn').addEventListener('click', closeLegalModal);
+      document.getElementById('confirmLegalModalBtn').addEventListener('click', closeLegalModal);
+      legalModal.addEventListener('click', e => { if (e.target === legalModal) closeLegalModal(); });
 
     })();
   </script>
